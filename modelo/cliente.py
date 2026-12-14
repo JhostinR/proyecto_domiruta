@@ -1,4 +1,3 @@
-"""Modelo de cliente."""
 from estructuras.lista_enlazada import ListaEnlazada
 from modelo.pedido import Pedido
 

@@ -1,4 +1,3 @@
-"""Tabla hash con llave entera y encadenamiento."""
 from typing import Generic, Optional, TypeVar
 
 from estructuras.lista_enlazada import ListaEnlazada
@@ -64,14 +63,12 @@ class TablaHash(Generic[V]):
 
     def insertar(self, clave: int, valor: V) -> None:
         """Inserta o actualiza una clave; redimensiona si la carga supera 0.75."""
-        # O(1) promedio; O(n) cuando ocurre el redimensionamiento.
         self._colocar(clave, valor)
         if self.factor_carga() > self.FACTOR_MAXIMO:
             self._redimensionar()
 
     def buscar(self, clave: int) -> Optional[V]:
         """Retorna el valor de la clave o None si no existe."""
-        # O(1) promedio; O(n) en el peor caso (todo en una cadena).
         cadena = self._tabla[clave % self._capacidad]
         if cadena is None:
             return None
@@ -82,7 +79,6 @@ class TablaHash(Generic[V]):
 
     def eliminar(self, clave: int) -> bool:
         """Elimina la clave; retorna False si no existía."""
-        # O(1) promedio.
         cadena = self._tabla[clave % self._capacidad]
         if cadena is None:
             return False
@@ -95,22 +91,18 @@ class TablaHash(Generic[V]):
 
     def factor_carga(self) -> float:
         """Elementos almacenados dividido entre la capacidad."""
-        # O(1)
         return self._tamano / self._capacidad
 
     def capacidad(self) -> int:
         """Capacidad actual del arreglo."""
-        # O(1)
         return self._capacidad
 
     def posicion_de(self, clave: int) -> int:
         """Posición del arreglo donde cae la clave."""
-        # O(1)
         return clave % self._capacidad
 
     def __len__(self) -> int:
         """Cantidad de elementos almacenados."""
-        # O(1)
         return self._tamano
 
     def _colocar(self, clave: int, valor: V) -> None:
@@ -128,7 +120,6 @@ class TablaHash(Generic[V]):
 
     def _redimensionar(self) -> None:
         """Duplica la capacidad al siguiente primo y reubica todo."""
-        # O(n): se reinsertan todos los elementos.
         antigua = self._tabla
         capacidad_antigua = self._capacidad
         self._capacidad = _siguiente_primo(capacidad_antigua * 2)

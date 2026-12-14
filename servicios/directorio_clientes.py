@@ -1,4 +1,3 @@
-"""Directorio de clientes: tabla hash para buscar y BST para reportes ordenados."""
 from typing import Any, Callable, Optional
 
 from estructuras.arbol_bst import ArbolBST
@@ -16,7 +15,6 @@ class DirectorioClientes:
 
     def registrar(self, cliente: Cliente) -> bool:
         """Registra un cliente; retorna False si el código ya existe."""
-        # O(1) promedio (hash) + O(h) (árbol)
         if self._por_codigo.buscar(cliente.codigo) is not None:
             return False
         self._por_codigo.insertar(cliente.codigo, cliente)
@@ -25,17 +23,14 @@ class DirectorioClientes:
 
     def buscar(self, codigo: int) -> Optional[Cliente]:
         """Busca un cliente por código con la tabla hash."""
-        # O(1) promedio
         return self._por_codigo.buscar(codigo)
 
     def reporte_ordenado(self, visitar: Callable) -> None:
         """Visita los clientes en orden ascendente de código (inorden)."""
-        # O(n)
         self._ordenado.inorden(visitar)
 
     def reporte_rango(self, desde: int, hasta: int, visitar: Callable) -> None:
         """Visita los clientes con código en [desde, hasta] podando ramas."""
-        # O(h + k)
         limite_inferior = Cliente(desde, "", "", "")
         limite_superior = Cliente(hasta, "", "", "")
         self._ordenado.en_rango(limite_inferior, limite_superior, visitar)

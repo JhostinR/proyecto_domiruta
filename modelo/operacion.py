@@ -1,4 +1,3 @@
-"""Modelo de operación registrada para poder deshacerla."""
 from typing import Optional
 
 from modelo.pedido import EstadoPedido, Pedido

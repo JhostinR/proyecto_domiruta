@@ -1,4 +1,3 @@
-"""Cola (FIFO) implementada con nodos enlazados."""
 from typing import Generic, Iterator, Optional
 
 from estructuras.nodo import Nodo, T
@@ -44,7 +43,7 @@ class Cola(Generic[T]):
         return self._frente.dato
 
     def eliminar(self, dato: T) -> bool:
-        """Elimina la primera coincidencia (p. ej. un pedido cancelado)."""
+        """Elimina la primera coincidencia"""
         # O(n): recorre hasta encontrar el dato.
         previo: Optional[Nodo[T]] = None
         actual = self._frente

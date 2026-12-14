@@ -1,4 +1,3 @@
-"""Experimento: búsqueda en lista enlazada vs. tabla hash."""
 import random
 import time
 

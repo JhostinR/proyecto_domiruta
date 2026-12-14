@@ -1,4 +1,3 @@
-"""Casos de prueba mínimos de DomiRuta. Ejecutar con: python pruebas.py"""
 from typing import Callable
 
 from estructuras.arbol_bst import ArbolBST

@@ -1,4 +1,3 @@
-"""Nodo enlazado genérico: base de las estructuras dinámicas."""
 from typing import Generic, Optional, TypeVar
 
 T = TypeVar("T")

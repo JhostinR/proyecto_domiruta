@@ -1,4 +1,3 @@
-"""Modelo de pedido."""
 from enum import Enum
 
 

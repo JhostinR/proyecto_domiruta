@@ -1,4 +1,3 @@
-"""Gestor de pedidos: cola de prioridad, pila de deshacer y tabla de pedidos."""
 from typing import Iterator, Optional
 
 from estructuras.cola_prioridad import ColaPrioridad
