@@ -3,7 +3,7 @@
 Sistema de gestión de domicilios en consola con estructuras de datos implementadas desde cero.
 Estructuras de datos aplicadas (230G8F) — Universidad de Caldas — Docente: Julián David Buitrago Orozco.
 
-**Integrantes:** _(escriba aquí los nombres de los integrantes del grupo)_
+**Integrantes:** _Frigman Josthin Arango Rios & Maria Fernanda Hernandez_
 
 **Python:** 3.10 o superior (desarrollado y probado con 3.12). No requiere instalar paquetes.
 
