@@ -5,7 +5,6 @@ Estructuras de datos aplicadas (230G8F) — Universidad de Caldas — Docente: J
 
 **Integrantes:** _Frigman Josthin Arango Rios & Maria Fernanda Hernandez_
 
-**Python:** 3.10 o superior (desarrollado y probado con 3.12). No requiere instalar paquetes.
 
 ## Ejecución
 
