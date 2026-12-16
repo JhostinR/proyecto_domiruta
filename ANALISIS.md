@@ -37,11 +37,11 @@ Para los historiales de pedidos de un cliente esto no es un problema práctico.
 
 | Estructura | Tiempo total (s) | Tiempo por búsqueda (µs) |
 |---|---:|---:|
-| Lista enlazada | 0.7146 | 714.56 |
-| Tabla hash | 0.0017 | 1.69 |
+| Lista enlazada | 1.561761 | 1561.76 |
+| Tabla hash | 0.001865 | 1.87 |
 
 La tabla hash resultó cientos de veces más rápida. En la lista cada búsqueda recorre en promedio n/2 nodos (O(n));
-en la tabla, con factor de carga bajo (0.39 al final, capacidad 25 717), las cadenas son muy cortas y la búsqueda
+en la tabla, con factor de carga bajo (0.39 al final, capacidad 25717), las cadenas son muy cortas y la búsqueda
 es O(1) en promedio. El costo es la memoria extra del arreglo y los redimensionamientos ocasionales, que se
 amortizan porque la capacidad se duplica.
 
