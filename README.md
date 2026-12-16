@@ -1,6 +1,4 @@
 # DomiRuta Manizales
-
-Sistema de gestión de domicilios en consola con estructuras de datos implementadas desde cero.
 Estructuras de datos aplicadas (230G8F) — Universidad de Caldas — Docente: Julián David Buitrago Orozco.
 
 **Integrantes:** _Frigman Josthin Arango Rios & Maria Fernanda Hernandez_

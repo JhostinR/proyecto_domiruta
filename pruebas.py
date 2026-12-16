@@ -26,7 +26,7 @@ def _correr(numero: str, descripcion: str, prueba: Callable, resumen: _Resumen) 
         prueba()
         print("  [PASA]  " + numero + ". " + descripcion)
         resumen.pasadas += 1
-    except Exception as error:  # AssertionError u otro error inesperado
+    except Exception as error:
         print("  [FALLA] " + numero + ". " + descripcion + "  ->  " + repr(error))
         resumen.falladas += 1
 

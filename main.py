@@ -1,4 +1,3 @@
-"""DomiRuta Manizales - menú principal (ejecutar con: python main.py)."""
 import sys
 
 from modelo.cliente import Cliente
@@ -55,7 +54,6 @@ class Aplicacion:
         self._directorio = DirectorioClientes()
         self._gestor = GestorPedidos(self._directorio)
 
-    # ------------------------------------------------------------------ menú
     def ejecutar(self) -> None:
         """Muestra el menú hasta que el usuario elija salir."""
         while True:
@@ -128,7 +126,6 @@ class Aplicacion:
         print("15. Cargar datos de demostración")
         print(" 0. Salir")
 
-    # -------------------------------------------------------------- opciones
     def registrar_cliente(self) -> None:
         """Registra un cliente nuevo."""
         codigo = leer_entero("Código del cliente: ")
