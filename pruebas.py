@@ -120,6 +120,23 @@ def _arbol_ejemplo() -> ArbolBST:
     return arbol
 
 
+def caso_7() -> None:
+    """BST: insertar 50, 30, 70, 20, 40, 60, 80 y recorrer en inorden."""
+    arbol = _arbol_ejemplo()
+    salida = ListaEnlazada()
+    arbol.inorden(salida.insertar_final)
+    assert str(salida) == "20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80"
+
+
+def caso_8() -> None:
+    """BST: eliminar la raíz 50 (dos hijos) y recorrer en inorden."""
+    arbol = _arbol_ejemplo()
+    assert arbol.eliminar(50) is True
+    salida = ListaEnlazada()
+    arbol.inorden(salida.insertar_final)
+    assert str(salida) == "20 -> 30 -> 40 -> 60 -> 70 -> 80"
+
+
 def extra_a() -> None:
     """BST: eliminar hoja, un hijo y dos hijos mantiene el orden."""
     arbol = _arbol_ejemplo()
@@ -175,6 +192,8 @@ def ejecutar_todas() -> bool:
     _correr("4", "Cola de prioridad: B, D, A, C", caso_4, resumen)
     _correr("5", "Tabla hash: 3, 14 y 25 en la posición 3", caso_5, resumen)
     _correr("6", "Tabla hash: 12 elementos redimensionan", caso_6, resumen)
+    _correr("7", "BST: inserción y recorrido inorden ordenado", caso_7, resumen)
+    _correr("8", "BST: eliminar la raíz (dos hijos) e inorden", caso_8, resumen)
     print("=== Pruebas adicionales ===")
     _correr("A", "BST: eliminar (hoja, un hijo, dos hijos)", extra_a, resumen)
     _correr("B", "BST: altura, hojas, rango y niveles", extra_b, resumen)
