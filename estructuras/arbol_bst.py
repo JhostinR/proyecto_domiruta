@@ -52,7 +52,7 @@ def _mayor(a: int, b: int) -> int:
 
 
 class ArbolBST(Generic[T]):
-
+    """BST: los elementos deben ser comparables con '<'. No admite duplicados."""
     def __init__(self) -> None:
         """Crea un árbol vacío."""
         self._raiz: Optional[NodoArbol[T]] = None
@@ -136,7 +136,7 @@ class ArbolBST(Generic[T]):
         return actual.dato
 
     def maximo(self) -> T:
-
+        """Retorna el mayor elemento; IndexError si el árbol está vacío."""
         # O(h)
         if self._raiz is None:
             raise IndexError("El árbol está vacío")
@@ -147,7 +147,7 @@ class ArbolBST(Generic[T]):
 
 
     def altura(self) -> int:
-
+        """Altura en niveles (árbol vacío = 0, solo raíz = 1)."""
         # O(n): visita todos los nodos.
         return self._altura_nodo(self._raiz)
 
@@ -158,7 +158,7 @@ class ArbolBST(Generic[T]):
         return 1 + _mayor(self._altura_nodo(nodo.izquierdo), self._altura_nodo(nodo.derecho))
 
     def contar_nodos(self) -> int:
-
+        """Cantidad de nodos, calculada recursivamente."""
         # O(n)
         return self._contar_nodos(self._raiz)
 
@@ -169,7 +169,7 @@ class ArbolBST(Generic[T]):
         return 1 + self._contar_nodos(nodo.izquierdo) + self._contar_nodos(nodo.derecho)
 
     def contar_hojas(self) -> int:
-
+        """Cantidad de hojas, calculada recursivamente."""
         # O(n)
         return self._contar_hojas(self._raiz)
 
@@ -183,7 +183,7 @@ class ArbolBST(Generic[T]):
 
 
     def preorden(self, visitar: Callable) -> None:
-
+        """Recorre en preorden: raíz, izquierdo, derecho (recursivo)."""
         # O(n)
         self._preorden(self._raiz, visitar)
 
@@ -196,7 +196,7 @@ class ArbolBST(Generic[T]):
         self._preorden(nodo.derecho, visitar)
 
     def inorden(self, visitar: Callable) -> None:
-
+        """Recorre en inorden: izquierdo, raíz, derecho (orden ascendente)."""
         # O(n)
         self._inorden(self._raiz, visitar)
 
@@ -209,7 +209,7 @@ class ArbolBST(Generic[T]):
         self._inorden(nodo.derecho, visitar)
 
     def postorden(self, visitar: Callable) -> None:
-
+        """Recorre en postorden: izquierdo, derecho, raíz (recursivo)."""
         # O(n)
         self._postorden(self._raiz, visitar)
 
@@ -222,8 +222,7 @@ class ArbolBST(Generic[T]):
         visitar(nodo.dato)
 
     def por_niveles(self, visitar: Callable) -> None:
-
-        
+        """Recorre por niveles (anchura) usando la Cola de la Fase 2."""
         if self._raiz is None:
             return
         cola: Cola[NodoArbol[T]] = Cola()
@@ -237,7 +236,7 @@ class ArbolBST(Generic[T]):
                 cola.encolar(nodo.derecho)
 
     def en_rango(self, desde: T, hasta: T, visitar: Callable) -> None:
-
+        """Visita en orden los elementos entre desde y hasta, podando ramas."""
         self._en_rango(self._raiz, desde, hasta, visitar)
 
     def _en_rango(self, nodo: Optional[NodoArbol[T]], desde: T, hasta: T,
